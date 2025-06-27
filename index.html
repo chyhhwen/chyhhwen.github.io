@@ -1,85 +1,166 @@
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>小赤</title>
-    <link rel="stylesheet" href="index.css">
-</head>
-<body >
-
-<div class="container">
-    <div class="resume">
-        <div class="img">
-            <img src="./img/me.jpg" alt="...">
-        </div>
-        <div class="data">
-            <div class="name">
-                <span>小赤</span>
-            </div>
-            <div class="contant">
-                <span>小赤的後花園</span>
-                <span>Taiwan</span>
-            </div>
-        </div>
-    </div>
-    <div class="main">
+<html>
+    <head>
+        <link rel="stylesheet" href="./plugins/index.css">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta charset="UTF-8">
+        <title>小赤</title>
+    </head>
+    <body>
         <nav>
-            <ul>
-                <li>
-                    <a href="#">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
-                            <path d="M304 128a80 80 0 1 0 -160 0 80 80 0 1 0 160 0zM96 128a128 128 0 1 1 256 0A128 128 0 1 1 96 128zM49.3 464H398.7c-8.9-63.3-63.3-112-129-112H178.3c-65.7 0-120.1 48.7-129 112zM0 482.3C0 383.8 79.8 304 178.3 304h91.4C368.2 304 448 383.8 448 482.3c0 16.4-13.3 29.7-29.7 29.7H29.7C13.3 512 0 498.7 0 482.3z"/>
-                        </svg>
-                        <span>About</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="project.html">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512">
-                            <path d="M320 464c8.8 0 16-7.2 16-16V160H256c-17.7 0-32-14.3-32-32V48H64c-8.8 0-16 7.2-16 16V448c0 8.8 7.2 16 16 16H320zM0 64C0 28.7 28.7 0 64 0H229.5c17 0 33.3 6.7 45.3 18.7l90.5 90.5c12 12 18.7 28.3 18.7 45.3V448c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V64z"/>
-                        </svg>
-                        <span>Project</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="#">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512">
-                            <path d="M234.7 42.7L197 56.8c-3 1.1-5 4-5 7.2s2 6.1 5 7.2l37.7 14.1L248.8 123c1.1 3 4 5 7.2 5s6.1-2 7.2-5l14.1-37.7L315 71.2c3-1.1 5-4 5-7.2s-2-6.1-5-7.2L277.3 42.7 263.2 5c-1.1-3-4-5-7.2-5s-6.1 2-7.2 5L234.7 42.7zM46.1 395.4c-18.7 18.7-18.7 49.1 0 67.9l34.6 34.6c18.7 18.7 49.1 18.7 67.9 0L529.9 116.5c18.7-18.7 18.7-49.1 0-67.9L495.3 14.1c-18.7-18.7-49.1-18.7-67.9 0L46.1 395.4zM484.6 82.6l-105 105-23.3-23.3 105-105 23.3 23.3zM7.5 117.2C3 118.9 0 123.2 0 128s3 9.1 7.5 10.8L64 160l21.2 56.5c1.7 4.5 6 7.5 10.8 7.5s9.1-3 10.8-7.5L128 160l56.5-21.2c4.5-1.7 7.5-6 7.5-10.8s-3-9.1-7.5-10.8L128 96 106.8 39.5C105.1 35 100.8 32 96 32s-9.1 3-10.8 7.5L64 96 7.5 117.2zm352 256c-4.5 1.7-7.5 6-7.5 10.8s3 9.1 7.5 10.8L416 416l21.2 56.5c1.7 4.5 6 7.5 10.8 7.5s9.1-3 10.8-7.5L480 416l56.5-21.2c4.5-1.7 7.5-6 7.5-10.8s-3-9.1-7.5-10.8L480 352l-21.2-56.5c-1.7-4.5-6-7.5-10.8-7.5s-9.1 3-10.8 7.5L416 352l-56.5 21.2z"/>
-                        </svg>
-                        <span>Picture</span>
-                    </a>
-                </li>
-            </ul>
+            <div class="container">
+                <div class="logo">小赤</div>
+                <ul class="nav-links">
+                    <li><a href="#" onclick="window.location.href='https://chyhhwen.github.io/'">首頁</a></li>
+                    <li><a href="#about">介紹</a></li>
+                    <li><a href="#experience">經歷</a></li>
+                    <li><a href="#">部落格</a></li>
+                </ul>
+                <div class="burger">
+                    <div class="line1"></div>
+                    <div class="line2"></div>
+                    <div class="line3"></div>
+                </div>
+            </div>
         </nav>
-        <div class="text">
-            <div class="title">
-                <div class="name">
-                    <span>About</span>
-                </div>
-                <div class="contant">
-                    <span>🔭 I’m currently working on deep-learning</span>
-                    <span>🌱 I’m currently learning java</span>
-                    <span>👯 I’m looking to collaborate on Dogsbody</span>
-                    <span>📫 How to reach me: xiaochyh@gmail.com</span>
-                </div>
+        <section id="motto" class="motto">
+            <div class="container">
+                <div class="motto-content"></div>
             </div>
-            <div class="excitation">
-                <span>DONT THINK</span>
-                <span>JUST DO IT</span>
-            </div>
-            <div class="imgbox">
-                <div class="img">
-                    <img src="https://github-readme-stats.vercel.app/api?username=chyhhwen">
-                </div>
-                <div class="img">
-                    <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=chyhhwen&layout=compact">
-                </div>
-            </div>
+        </section>
 
-        </div>
-    </div>
-</div>
+        <section id="about" class="about">
+            <div class="container">
+                <h2 class="section-title">ABOUT</h2>
+                <div class="about-content">
+                    <div class="me-image"></div>
+                    <div class="about-text">
+                        <p style="font-size: 2.5rem">「機會是自己製造的，不是一味的去等待。」</p>
+                        <p>從學生時期開始，我便對科技與創意應用抱持濃厚的興趣，並在課餘時間積極參與各類相關競賽。自2017年首次參加青年程式設計競賽獲得佳作後，我陸續參加了多場全國及國際賽事，包括全國機器人互動競賽、創意科學競賽、羅姆盃校園競賽與全能機器人國際邀請賽等，獲得了一些獎項肯定，也從中學習到團隊合作、問題解決與實作的重要性。</p>
+                        <p>其中，2019年在全能機器人國際互動競賽中獲得第一名，是我當時的一大突破；而同年參加裕隆盃與物聯網應用競賽也都有不錯的成績。這些經驗讓我體會到，成果雖然重要，但持續學習與勇於挑戰才是推動自己進步的關鍵。</p>
+                        <p>2023年，我參加了 iThome 鐵人賽，並順利完成整個賽程，獲得鐵人獎。這段過程雖然辛苦，卻也讓我更堅定了持續精進技術、踏實累積實力的信念。我仍有許多需要學習的地方，未來也會繼續努力，讓自己在技術與應用的道路上穩健成長。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="experience">
+            <div class="container">
+                <h2 class="section-title">EXPERIENCE</h2>
+                <div class="experience-timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-year">2017</div>
+                            <h3 class="timeline-title">青年程式設計競賽</h3>
+                            <p class="timeline-description">佳作</p>
+                        </div>
+                    </div>
 
-</body>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-year">2018</div>
+                            <h3 class="timeline-title">全國機器人互動競賽</h3>
+                            <p class="timeline-description">第三名</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-year">2018</div>
+                            <h3 class="timeline-title">校際盃機器人創意競賽</h3>
+                            <p class="timeline-description">第二名</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-year">2018</div>
+                            <h3 class="timeline-title">羅姆盃校園競賽</h3>
+                            <p class="timeline-description">佳作</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-year">2018</div>
+                            <h3 class="timeline-title">全能機器人國際邀請競賽</h3>
+                            <p class="timeline-description">佳作</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-year">2018</div>
+                            <h3 class="timeline-title">創意科學競賽</h3>
+                            <p class="timeline-description">第四名</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-year">2019</div>
+                            <h3 class="timeline-title">全能機器人國際互動競賽</h3>
+                            <p class="timeline-description">第一名</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-year">2019</div>
+                            <h3 class="timeline-title">青年程式設計競賽</h3>
+                            <p class="timeline-description">第三名</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-year">2019</div>
+                            <h3 class="timeline-title">大手拉小手物聯網應用競賽</h3>
+                            <p class="timeline-description">佳作</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-year">2019</div>
+                            <h3 class="timeline-title">裕隆盃全國創意專題競賽</h3>
+                            <p class="timeline-description">第三名</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-year">2023</div>
+                            <h3 class="timeline-title"> iThome 鐵人賽</h3>
+                            <p class="timeline-description">鐵人獎</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <footer id="contact">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="contact-item">
+                        <span>📧</span>
+                        <span>-</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>📱</span>
+                        <span>-</span>
+                    </div>
+                </div>
+                <p>&copy; 2025 赤赤版權所有</p>
+            </div>
+        </footer>
+        <script type='text/javascript' src='./plugins/index.js'></script>
+    </body>
 </html>
