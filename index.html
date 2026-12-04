@@ -1,166 +1,437 @@
-<html>
-    <head>
-        <link rel="stylesheet" href="./plugins/index.css">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta charset="UTF-8">
-        <title>小赤</title>
-    </head>
-    <body>
-        <nav>
-            <div class="container">
-                <div class="logo">小赤</div>
-                <ul class="nav-links">
-                    <li><a href="#" onclick="window.location.href='https://chyhhwen.github.io/'">首頁</a></li>
-                    <li><a href="#about">介紹</a></li>
-                    <li><a href="#experience">經歷</a></li>
-                    <li><a href="#">部落格</a></li>
-                </ul>
-                <div class="burger">
-                    <div class="line1"></div>
-                    <div class="line2"></div>
-                    <div class="line3"></div>
-                </div>
+<!doctype html>
+<html lang="zh-Hant-TW" class="no-js" data-fx="on">
+<head>
+  <meta charset="utf-8">
+  <!-- Strict CSP: only this site's own files may load. No inline scripts/styles, no third parties. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>小赤 · chyhhwen</title>
+  <meta name="description" content="小赤的個人網站：程式設計、機器人與物聯網競賽歷程，以及 iThome 鐵人賽。以 WebGPU 即時粒子打造。">
+  <meta name="theme-color" content="#06080d">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://chyhhwen.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="小赤">
+  <meta property="og:title" content="小赤 · chyhhwen">
+  <meta property="og:description" content="機會是自己製造的，不是一味的去等待。">
+  <meta property="og:url" content="https://chyhhwen.github.io/">
+  <meta property="og:image" content="https://chyhhwen.github.io/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="由粒子組成的「赤」字">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/chi-display-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script src="assets/js/boot.js"></script>
+  <script type="module" src="assets/js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <!-- Fixed 3D backdrop. The canvas is filled by assets/js/scene.js (WebGPU, WebGL 2 fallback). -->
+  <div class="stage" aria-hidden="true">
+    <div class="stage__fallback"><span>赤</span></div>
+    <canvas class="stage__canvas" data-stage></canvas>
+  </div>
+
+  <header class="nav" data-nav data-no-shock>
+    <div class="nav__inner">
+      <a class="brand" href="#top"><span class="brand__mark" aria-hidden="true"></span>小赤</a>
+      <nav class="nav__links" aria-label="主要導覽">
+        <a href="#about">關於</a>
+        <a href="#focus">領域</a>
+        <a href="#journey">經歷</a>
+        <a href="#projects">作品</a>
+        <a href="#contact">聯絡</a>
+      </nav>
+      <div class="nav__actions">
+        <button class="fx-toggle" type="button" data-fx-toggle aria-pressed="true" title="開關 3D 粒子效果">
+          <span class="fx-toggle__led" aria-hidden="true"></span>3D
+        </button>
+        <a class="icon-btn" href="https://github.com/chyhhwen" target="_blank" rel="noopener noreferrer" aria-label="GitHub（另開新視窗）">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
+        </a>
+        <button class="burger" type="button" popovertarget="menu" aria-label="開啟選單" data-burger>
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" popover data-no-shock>
+    <nav aria-label="選單">
+      <a href="#about"><small>01</small>關於</a>
+      <a href="#focus"><small>02</small>領域</a>
+      <a href="#journey"><small>03</small>經歷</a>
+      <a href="#projects"><small>04</small>作品</a>
+      <a href="#contact"><small>05</small>聯絡</a>
+    </nav>
+    <button class="menu__close" type="button" popovertarget="menu" popovertargetaction="hide">關閉選單</button>
+  </div>
+
+  <main id="main">
+    <!-- 00 · HERO ─ particles form 赤 -->
+    <section class="hero" id="top" data-scene="glyph" aria-labelledby="hero-title">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>chyhhwen.github.io</p>
+          <h1 class="hero__title" id="hero-title"><span>小</span><span class="chi">赤</span></h1>
+          <p class="hero__role">
+            <span class="visually-hidden">專注於程式設計、機器人、物聯網與技術寫作。</span>
+            <span aria-hidden="true">專注於 <span class="role" data-roles="程式設計,機器人,物聯網,技術寫作">程式設計</span></span>
+          </p>
+          <p class="hero__motto">「機會是自己製造的，<br>不是一味的去等待。」</p>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#journey" data-magnetic>
+              探索歷程
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="https://github.com/chyhhwen" target="_blank" rel="noopener noreferrer" data-magnetic>
+              GitHub
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="hero__stage" data-anchor="glyph" aria-hidden="true"></div>
+      </div>
+      <div class="wrap hero__foot" aria-hidden="true">
+        <div class="scroll-cue"><span class="scroll-cue__line"></span>SCROLL</div>
+        <div class="hud">
+          <p><span>RENDERER</span><b data-hud="renderer">—</b></p>
+          <p><span>PARTICLES</span><b data-hud="count">—</b></p>
+          <p class="hud__hint">點一下空白處，引爆粒子</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 · ABOUT ─ particles form a ringed orb around the portrait -->
+    <section class="about" id="about" data-scene="orb" aria-labelledby="about-title">
+      <div class="wrap about__grid">
+        <div class="about__visual" data-anchor="orb">
+          <div class="portrait reveal" data-tilt>
+            <img src="img/main.jpg" width="460" height="460" alt="穿著黃色外套、背對鏡頭站在藍天下的小赤" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="about__copy">
+          <p class="eyebrow reveal">01 / About</p>
+          <h2 class="display reveal" id="about-title">關於我</h2>
+          <p class="lead reveal">在競賽中學習，在實作中成長。</p>
+          <div class="prose reveal">
+            <p>從學生時期開始，我便對科技與創意應用抱持濃厚的興趣，並在課餘時間積極參與各類相關競賽。自 2017 年首次參加青年程式設計競賽獲得佳作後，我陸續參加了多場全國及國際賽事，包括全國機器人互動競賽、創意科學競賽、羅姆盃校園競賽與全能機器人國際邀請賽等，獲得了一些獎項肯定，也從中學習到團隊合作、問題解決與實作的重要性。</p>
+            <p>其中，2019 年在全能機器人國際互動競賽中獲得第一名，是我當時的一大突破；而同年參加裕隆盃與物聯網應用競賽也都有不錯的成績。這些經驗讓我體會到，成果雖然重要，但持續學習與勇於挑戰才是推動自己進步的關鍵。</p>
+            <p>2023 年，我參加了 iThome 鐵人賽，並順利完成整個賽程，獲得鐵人獎。這段過程雖然辛苦，卻也讓我更堅定了持續精進技術、踏實累積實力的信念。2025 年我再次挑戰鐵人賽，同樣順利完賽，再度獲得鐵人獎。我仍有許多需要學習的地方，未來也會繼續努力，讓自己在技術與應用的道路上穩健成長。</p>
+          </div>
+          <dl class="stats reveal">
+            <div class="stat"><dt>競賽獲獎紀錄</dt><dd><span data-count="12">12</span><small>項</small></dd></div>
+            <div class="stat"><dt>前三名</dt><dd><span data-count="5">5</span><small>次</small></dd></div>
+            <div class="stat"><dt>國際賽冠軍</dt><dd><span data-count="1">1</span><small>座</small></dd></div>
+            <div class="stat"><dt>開始參賽</dt><dd><span>2017</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <figure class="quote-band">
+      <img class="quote-band__img" src="img/head.jpg" width="1620" height="1080" alt="" loading="lazy" decoding="async">
+      <blockquote class="quote-band__text reveal">
+        <p>成果雖然重要，<br>但持續學習與勇於挑戰，<br>才是推動自己進步的<em>關鍵</em>。</p>
+      </blockquote>
+    </figure>
+
+    <!-- 02 · FOCUS ─ particles form a gear -->
+    <section class="focus" id="focus" data-scene="gear" aria-labelledby="focus-title">
+      <div class="wrap">
+        <div class="focus__head">
+          <div>
+            <p class="eyebrow reveal">02 / Focus</p>
+            <h2 class="display reveal" id="focus-title">專注領域</h2>
+            <p class="lead reveal">從競賽中學到團隊合作、問題解決與實作的重要性。</p>
+          </div>
+          <div class="focus__gear" data-anchor="gear" aria-hidden="true">
+            <!-- shown while the 3D stage is off: the same gear the particles form -->
+            <svg class="fx-art fx-art--gear" viewBox="0 0 400 400">
+              <path class="fx-art__fill" d="M348.8 169L383.2 149.7A190 190 0 0 0 369.5 114.1L331 122.9A152 152 0 0 0 302.2 87.5L318.7 51.6A190 190 0 0 0 286.6 30.9L260.7 60.6A152 152 0 0 0 216.5 48.9L208.8 10.2A190 190 0 0 0 170.7 12.3L167.2 51.6A152 152 0 0 0 124.6 68L95.5 41.3A190 190 0 0 0 65.9 65.4L86.2 99.2A152 152 0 0 0 61.4 137.6L22.2 133A190 190 0 0 0 12.4 169.9L48.7 185.4A152 152 0 0 0 51.2 231L16.8 250.3A190 190 0 0 0 30.5 285.9L69 277.1A152 152 0 0 0 97.8 312.5L81.3 348.4A190 190 0 0 0 113.4 369.1L139.3 339.4A152 152 0 0 0 183.5 351.1L191.2 389.8A190 190 0 0 0 229.3 387.7L232.8 348.4A152 152 0 0 0 275.4 332L304.5 358.7A190 190 0 0 0 334.1 334.6L313.8 300.8A152 152 0 0 0 338.6 262.4L377.8 267A190 190 0 0 0 387.6 230.1L351.3 214.6A152 152 0 0 0 348.8 169ZM302.6 200A102.6 102.6 0 1 0 97.4 200A102.6 102.6 0 1 0 302.6 200ZM249.4 200A49.4 49.4 0 1 0 150.6 200A49.4 49.4 0 1 0 249.4 200ZM226.6 200A26.6 26.6 0 1 0 173.4 200A26.6 26.6 0 1 0 226.6 200ZM250.6 196.3L301.4 180.6L294.6 158.8L243.8 174.5ZM212.1 150.8L212.9 97.6L190.1 97.2L189.3 150.4ZM156.9 173.3L106.6 156.1L99.2 177.7L149.6 194.9ZM161.3 232.7L129.4 275.3L147.7 289L179.5 246.4ZM219.2 246.9L249.8 290.4L268.4 277.3L237.8 233.8Z"/>
+              <path class="fx-art__edge" d="M348.8 169L383.2 149.7A190 190 0 0 0 369.5 114.1L331 122.9A152 152 0 0 0 302.2 87.5L318.7 51.6A190 190 0 0 0 286.6 30.9L260.7 60.6A152 152 0 0 0 216.5 48.9L208.8 10.2A190 190 0 0 0 170.7 12.3L167.2 51.6A152 152 0 0 0 124.6 68L95.5 41.3A190 190 0 0 0 65.9 65.4L86.2 99.2A152 152 0 0 0 61.4 137.6L22.2 133A190 190 0 0 0 12.4 169.9L48.7 185.4A152 152 0 0 0 51.2 231L16.8 250.3A190 190 0 0 0 30.5 285.9L69 277.1A152 152 0 0 0 97.8 312.5L81.3 348.4A190 190 0 0 0 113.4 369.1L139.3 339.4A152 152 0 0 0 183.5 351.1L191.2 389.8A190 190 0 0 0 229.3 387.7L232.8 348.4A152 152 0 0 0 275.4 332L304.5 358.7A190 190 0 0 0 334.1 334.6L313.8 300.8A152 152 0 0 0 338.6 262.4L377.8 267A190 190 0 0 0 387.6 230.1L351.3 214.6A152 152 0 0 0 348.8 169ZM302.6 200A102.6 102.6 0 1 0 97.4 200A102.6 102.6 0 1 0 302.6 200ZM249.4 200A49.4 49.4 0 1 0 150.6 200A49.4 49.4 0 1 0 249.4 200Z"/>
+            </svg>
+          </div>
+        </div>
+        <div class="cards">
+          <article class="card reveal" data-tilt>
+            <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg>
+            <p class="card__kicker">01 · Code</p>
+            <h3 class="card__title">程式設計</h3>
+            <p class="card__text">從青年程式設計競賽起步，2017 年獲得佳作，2019 年再拿下第三名。</p>
+            <ul class="card__tags" aria-label="相關獎項"><li>2017 佳作</li><li>2019 第三名</li></ul>
+          </article>
+          <article class="card reveal" data-tilt>
+            <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4.5M9 13.5h.01M15 13.5h.01M9.5 16.5h5M2 12.5v2.5M22 12.5v2.5"/><circle cx="12" cy="3.5" r="1"/></svg>
+            <p class="card__kicker">02 · Robotics</p>
+            <h3 class="card__title">機器人</h3>
+            <p class="card__text">參與多場全國與國際機器人賽事，2019 年在全能機器人國際互動競賽奪得第一名。</p>
+            <ul class="card__tags" aria-label="相關獎項"><li>2018 第二名</li><li>2018 第三名</li><li>2019 第一名</li></ul>
+          </article>
+          <article class="card reveal" data-tilt>
+            <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M1.5 9a15 15 0 0 1 21 0"/><circle cx="12" cy="19.5" r="1.2"/></svg>
+            <p class="card__kicker">03 · IoT / Maker</p>
+            <h3 class="card__title">物聯網與專題</h3>
+            <p class="card__text">把創意做成能動起來的作品：大手拉小手物聯網應用競賽佳作、裕隆盃全國創意專題競賽第三名。</p>
+            <ul class="card__tags" aria-label="相關獎項"><li>2019 佳作</li><li>2019 第三名</li></ul>
+          </article>
+          <article class="card reveal" data-tilt>
+            <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1ZM14 7l3 3M13 20h7"/></svg>
+            <p class="card__kicker">04 · Writing</p>
+            <h3 class="card__title">技術寫作</h3>
+            <p class="card__text">2023 與 2025 年兩度完成 iThome 鐵人賽全程、皆獲得鐵人獎，用寫作持續精進技術、踏實累積實力。</p>
+            <ul class="card__tags" aria-label="相關獎項"><li>2023 鐵人獎</li><li>2025 鐵人獎</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <div class="marquee__group"><span>程式設計</span><i>✦</i><span>機器人</span><i>✦</i><span>物聯網</span><i>✦</i><span>技術寫作</span><i>✦</i><span>創意專題</span><i>✦</i></div>
+        <div class="marquee__group"><span>程式設計</span><i>✦</i><span>機器人</span><i>✦</i><span>物聯網</span><i>✦</i><span>技術寫作</span><i>✦</i><span>創意專題</span><i>✦</i></div>
+      </div>
+    </div>
+
+    <!-- 03 · JOURNEY ─ particles form a spiral galaxy -->
+    <section class="journey" id="journey" data-scene="galaxy" aria-labelledby="journey-title">
+      <div class="journey__pin" data-anchor="galaxy" aria-hidden="true"></div>
+      <div class="wrap journey__grid">
+        <div class="journey__head">
+          <div class="journey__sticky">
+            <p class="eyebrow reveal">03 / Journey</p>
+            <h2 class="display reveal" id="journey-title">競賽歷程</h2>
+            <p class="lead reveal">2017 → 2025，共 12 項獲獎紀錄。</p>
+            <p class="journey__year" data-year-display aria-hidden="true">2017</p>
+          </div>
+        </div>
+        <ol class="timeline" data-timeline>
+          <li class="tl-year" data-year="2017">
+            <h3 class="tl-year__label">2017</h3>
+            <ul class="tl-awards">
+              <li class="award reveal" data-tier="merit"><span class="award__name">青年程式設計競賽</span><span class="award__badge">佳作</span></li>
+            </ul>
+          </li>
+          <li class="tl-year" data-year="2018">
+            <h3 class="tl-year__label">2018</h3>
+            <ul class="tl-awards">
+              <li class="award reveal" data-tier="bronze"><span class="award__name">全國機器人互動競賽</span><span class="award__badge">第三名</span></li>
+              <li class="award reveal" data-tier="silver"><span class="award__name">校際盃機器人創意競賽</span><span class="award__badge">第二名</span></li>
+              <li class="award reveal" data-tier="merit"><span class="award__name">羅姆盃校園競賽</span><span class="award__badge">佳作</span></li>
+              <li class="award reveal" data-tier="merit"><span class="award__name">全能機器人國際邀請競賽</span><span class="award__badge">佳作</span></li>
+              <li class="award reveal" data-tier="steel"><span class="award__name">創意科學競賽</span><span class="award__badge">第四名</span></li>
+            </ul>
+          </li>
+          <li class="tl-year" data-year="2019">
+            <h3 class="tl-year__label">2019</h3>
+            <ul class="tl-awards">
+              <li class="award reveal" data-tier="gold"><span class="award__name">全能機器人國際互動競賽</span><span class="award__badge">第一名</span></li>
+              <li class="award reveal" data-tier="bronze"><span class="award__name">青年程式設計競賽</span><span class="award__badge">第三名</span></li>
+              <li class="award reveal" data-tier="merit"><span class="award__name">大手拉小手物聯網應用競賽</span><span class="award__badge">佳作</span></li>
+              <li class="award reveal" data-tier="bronze"><span class="award__name">裕隆盃全國創意專題競賽</span><span class="award__badge">第三名</span></li>
+            </ul>
+          </li>
+          <li class="tl-year" data-year="2023">
+            <h3 class="tl-year__label">2023</h3>
+            <ul class="tl-awards">
+              <li class="award reveal" data-tier="iron"><span class="award__name">iThome 鐵人賽</span><span class="award__badge">鐵人獎</span></li>
+            </ul>
+          </li>
+          <li class="tl-year" data-year="2025">
+            <h3 class="tl-year__label">2025</h3>
+            <ul class="tl-awards">
+              <li class="award reveal" data-tier="iron"><span class="award__name">iThome 鐵人賽</span><span class="award__badge">鐵人獎</span></li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 04 · PROJECTS ─ particles become a network with data packets flowing along its links -->
+    <section class="projects" id="projects" data-scene="network" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="projects__head">
+          <div class="projects__net" data-anchor="network" aria-hidden="true">
+            <!-- shown while the 3D stage is off: the same seeded network the particles form -->
+            <svg class="fx-art fx-art--net" viewBox="0 0 400 400">
+              <path class="fx-art__link fx-art__link--back" d="M226.4 40.9L149.8 66.2M149.8 66.2L176.5 131.7M149.8 66.2L87.2 138.2M250.2 74.9L176.5 131.7M250.2 74.9L182.4 136.4M149.8 66.2L250.2 74.9M87.2 138.2L155.4 178.2M87.2 138.2L176.5 131.7M87.2 138.2L113 178M355.6 129.1L301.6 174.9M355.6 129.1L361.6 255.5M182.4 136.4L176.5 131.7M182.4 136.4L114 209.6M87.2 138.2L48.7 219.5M301.6 174.9L232.3 227.9M301.6 174.9L225 200.6M114 209.6L116.5 287.8M87.2 138.2L114 209.6M361.6 255.5L286.3 284.4M73.7 319.8L116.5 287.8M232.3 227.9L225 200.6M232.3 227.9L286.3 284.4M116.5 287.8L198.3 323.6M48.7 219.5L116.5 287.8M286.3 284.4L198.3 323.6M179.2 374L198.3 323.6M232.3 227.9L198.3 323.6M225 200.6L155.4 178.2M225 200.6L176.5 131.7M155.4 178.2L176.5 131.7"/>
+              <path class="fx-art__node fx-art__node--back" d="M250.2 74.9h.01M87.2 138.2h.01M182.4 136.4h.01M301.6 174.9h.01M114 209.6h.01M232.3 227.9h.01M116.5 287.8h.01M286.3 284.4h.01M198.3 323.6h.01"/>
+              <path class="fx-art__link" d="M226.4 40.9L309.2 85M226.4 40.9L174.7 131.4M165.8 92.8L174.7 131.4M165.8 92.8L169.1 194.9M165.8 92.8L240.9 170.4M309.2 85L355.6 129.1M309.2 85L240.9 170.4M59.9 122.9L113 178M165.8 92.8L59.9 122.9M59.9 122.9L174.7 131.4M240.9 170.4L339.5 223.6M240.9 170.4L169.1 194.9M80.7 225.2L169.1 194.9M59.9 122.9L80.7 225.2M80.7 225.2L192.4 298.8M339.5 223.6L361.6 255.5M339.5 223.6L274.4 336.6M48.7 219.5L113 178M48.7 219.5L73.7 319.8M192.4 298.8L274.4 336.6M192.4 298.8L169.1 194.9M73.7 319.8L179.2 374M274.4 336.6L179.2 374M169.1 194.9L174.7 131.4M169.1 194.9L113 178M169.1 194.9L155.4 178.2M155.4 178.2L113 178M174.7 131.4L113 178"/>
+              <path class="fx-art__packet" d="M169.4 108.2L171.3 116.7M69.1 123.6L94.4 125.5M145.5 267.9L170.1 284.1M97.9 332.3L121.1 344.2M145.1 153.8L131.5 164M310.6 86.4L320.8 96.1M95.7 151.3L101.4 160.1"/>
+              <path class="fx-art__node fx-art__node--mid" d="M226.4 40.9h.01M149.8 66.2h.01M355.6 129.1h.01M48.7 219.5h.01M361.6 255.5h.01M179.2 374h.01M225 200.6h.01M155.4 178.2h.01M113 178h.01M176.5 131.7h.01"/>
+              <path class="fx-art__node" d="M165.8 92.8h.01M309.2 85h.01M59.9 122.9h.01M240.9 170.4h.01M80.7 225.2h.01M339.5 223.6h.01M192.4 298.8h.01M73.7 319.8h.01M274.4 336.6h.01M169.1 194.9h.01M174.7 131.4h.01"/>
+            </svg>
+          </div>
+          <div>
+            <p class="eyebrow reveal">04 / Projects</p>
+            <h2 class="display reveal" id="projects-title">精選作品</h2>
+            <p class="lead reveal">從桌面寵物、網頁遊戲到資安工具：把想法做成真的能用的東西。</p>
+          </div>
+        </div>
+        <div class="projects__grid">
+          <article class="card project project--wide reveal" data-tilt>
+            <div class="project__head">
+              <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10V4l4 3h6l4-3v6c0 4.8-3.1 8-7 8s-7-3.2-7-8Z"/><path d="M9.5 11.5h.01M14.5 11.5h.01M10.8 14.4 12 15.2l1.2-.8"/></svg>
+              <span class="project__lang" data-lang="Rust">Rust</span>
             </div>
-        </nav>
-        <section id="motto" class="motto">
-            <div class="container">
-                <div class="motto-content"></div>
+            <h3 class="project__title"><a href="https://github.com/chyhhwen/Yarncat" target="_blank" rel="noopener noreferrer">毛球貓 YarnCat</a></h3>
+            <p class="project__text">住在螢幕底部的原創像素貓：追毛球、躲紙箱、討摸摸。用 Rust 與 Tauri 打造的桌面寵物，已上架 Microsoft Store，還能安裝 DLC、在區網裡互相串門子。</p>
+            <ul class="card__tags" aria-label="技術"><li>Tauri</li><li>桌面應用</li><li>Microsoft Store</li></ul>
+            <p class="project__links"><a href="https://chyhhwen.github.io/Yarncat/" target="_blank" rel="noopener noreferrer">網頁版<span aria-hidden="true"> ↗</span></a><a href="https://apps.microsoft.com/detail/9nrj7lgz2jkd" target="_blank" rel="noopener noreferrer">Microsoft Store<span aria-hidden="true"> ↗</span></a></p>
+          </article>
+          <article class="card project project--wide reveal" data-tilt>
+            <div class="project__head">
+              <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg>
+              <span class="project__lang" data-lang="HTML">HTML</span>
             </div>
-        </section>
-
-        <section id="about" class="about">
-            <div class="container">
-                <h2 class="section-title">ABOUT</h2>
-                <div class="about-content">
-                    <div class="me-image"></div>
-                    <div class="about-text">
-                        <p style="font-size: 2.5rem">「機會是自己製造的，不是一味的去等待。」</p>
-                        <p>從學生時期開始，我便對科技與創意應用抱持濃厚的興趣，並在課餘時間積極參與各類相關競賽。自2017年首次參加青年程式設計競賽獲得佳作後，我陸續參加了多場全國及國際賽事，包括全國機器人互動競賽、創意科學競賽、羅姆盃校園競賽與全能機器人國際邀請賽等，獲得了一些獎項肯定，也從中學習到團隊合作、問題解決與實作的重要性。</p>
-                        <p>其中，2019年在全能機器人國際互動競賽中獲得第一名，是我當時的一大突破；而同年參加裕隆盃與物聯網應用競賽也都有不錯的成績。這些經驗讓我體會到，成果雖然重要，但持續學習與勇於挑戰才是推動自己進步的關鍵。</p>
-                        <p>2023年，我參加了 iThome 鐵人賽，並順利完成整個賽程，獲得鐵人獎。這段過程雖然辛苦，卻也讓我更堅定了持續精進技術、踏實累積實力的信念。我仍有許多需要學習的地方，未來也會繼續努力，讓自己在技術與應用的道路上穩健成長。</p>
-                    </div>
-                </div>
+            <h3 class="project__title"><a href="https://github.com/chyhhwen/voxel" target="_blank" rel="noopener noreferrer">VOXEL</a></h3>
+            <p class="project__text">整個寫在單一 HTML 檔、不用任何函式庫的方塊沙盒兼種田遊戲：WebGL2 逐像素光線投射、四季與日夜、13 種動物與日式建築，最多 8 人用 WebRTC 點對點連線同玩。</p>
+            <ul class="card__tags" aria-label="技術"><li>WebGL2</li><li>WebRTC</li><li>零依賴</li></ul>
+            <p class="project__links"><a href="https://chyhhwen.github.io/voxel/" target="_blank" rel="noopener noreferrer">線上遊玩<span aria-hidden="true"> ↗</span></a></p>
+          </article>
+          <article class="card project reveal" data-tilt>
+            <div class="project__head">
+              <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 4.6-3 8.5-7 10-4-1.5-7-5.4-7-10V6l7-3Z"/><path d="M9.5 11.5h5v4h-5zM10.5 11.5V10a1.5 1.5 0 0 1 3 0v1.5"/></svg>
+              <span class="project__lang" data-lang="JavaScript">JavaScript</span>
             </div>
-        </section>
-        <section id="experience">
-            <div class="container">
-                <h2 class="section-title">EXPERIENCE</h2>
-                <div class="experience-timeline">
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-content">
-                            <div class="timeline-year">2017</div>
-                            <h3 class="timeline-title">青年程式設計競賽</h3>
-                            <p class="timeline-description">佳作</p>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-content">
-                            <div class="timeline-year">2018</div>
-                            <h3 class="timeline-title">全國機器人互動競賽</h3>
-                            <p class="timeline-description">第三名</p>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-content">
-                            <div class="timeline-year">2018</div>
-                            <h3 class="timeline-title">校際盃機器人創意競賽</h3>
-                            <p class="timeline-description">第二名</p>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-content">
-                            <div class="timeline-year">2018</div>
-                            <h3 class="timeline-title">羅姆盃校園競賽</h3>
-                            <p class="timeline-description">佳作</p>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-content">
-                            <div class="timeline-year">2018</div>
-                            <h3 class="timeline-title">全能機器人國際邀請競賽</h3>
-                            <p class="timeline-description">佳作</p>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-content">
-                            <div class="timeline-year">2018</div>
-                            <h3 class="timeline-title">創意科學競賽</h3>
-                            <p class="timeline-description">第四名</p>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-content">
-                            <div class="timeline-year">2019</div>
-                            <h3 class="timeline-title">全能機器人國際互動競賽</h3>
-                            <p class="timeline-description">第一名</p>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-content">
-                            <div class="timeline-year">2019</div>
-                            <h3 class="timeline-title">青年程式設計競賽</h3>
-                            <p class="timeline-description">第三名</p>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-content">
-                            <div class="timeline-year">2019</div>
-                            <h3 class="timeline-title">大手拉小手物聯網應用競賽</h3>
-                            <p class="timeline-description">佳作</p>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-content">
-                            <div class="timeline-year">2019</div>
-                            <h3 class="timeline-title">裕隆盃全國創意專題競賽</h3>
-                            <p class="timeline-description">第三名</p>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-content">
-                            <div class="timeline-year">2023</div>
-                            <h3 class="timeline-title"> iThome 鐵人賽</h3>
-                            <p class="timeline-description">鐵人獎</p>
-                        </div>
-                    </div>
-                </div>
+            <h3 class="project__title"><a href="https://github.com/chyhhwen/gmail-phish-lock" target="_blank" rel="noopener noreferrer">釣魚連結鎖 for Gmail</a></h3>
+            <p class="project__text">把 Gmail 信件裡的可疑連結鎖住並標紅的 Chrome 擴充功能。判斷全在瀏覽器完成、不連網，並用公開釣魚清單實測偵測率與誤判率。</p>
+            <ul class="card__tags" aria-label="技術"><li>Chrome 擴充</li><li>資安</li></ul>
+          </article>
+          <article class="card project reveal" data-tilt>
+            <div class="project__head">
+              <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20h17M5 16l4-5 4 3 6-8"/><path d="M15 6h4v4"/></svg>
+              <span class="project__lang" data-lang="Rust">Rust</span>
             </div>
-        </section>
-        <footer id="contact">
-            <div class="container">
-                <div class="footer-content">
-                    <div class="contact-item">
-                        <span>📧</span>
-                        <span>-</span>
-                    </div>
-                    <div class="contact-item">
-                        <span>📱</span>
-                        <span>-</span>
-                    </div>
-                </div>
-                <p>&copy; 2025 赤赤版權所有</p>
+            <h3 class="project__title"><a href="https://github.com/chyhhwen/trade-system" target="_blank" rel="noopener noreferrer">小小貿易系統</a></h3>
+            <p class="project__text">台股模擬交易網站：用虛擬資金與證交所真實收盤資料練習下單，收盤後依開高低價撮合限價單，手續費與證交稅照實計算。</p>
+            <ul class="card__tags" aria-label="技術"><li>Laravel Rust</li><li>React</li><li>MySQL</li></ul>
+          </article>
+          <article class="card project reveal" data-tilt>
+            <div class="project__head">
+              <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Z"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"/></svg>
+              <span class="project__lang" data-lang="HTML">HTML</span>
             </div>
-        </footer>
-        <script type='text/javascript' src='./plugins/index.js'></script>
-    </body>
+            <h3 class="project__title"><a href="https://github.com/chyhhwen/ktv" target="_blank" rel="noopener noreferrer">KTV</a></h3>
+            <p class="project__text">開在瀏覽器裡的 KTV：搜尋點歌、自動同步歌詞、一鍵切換原唱／伴唱，還能接麥克風加上回音與殘響。</p>
+            <ul class="card__tags" aria-label="技術"><li>Web Audio</li><li>Node.js</li></ul>
+            <p class="project__links"><a href="https://chyhhwen.github.io/ktv/" target="_blank" rel="noopener noreferrer">開唱<span aria-hidden="true"> ↗</span></a></p>
+          </article>
+          <article class="card project reveal" data-tilt>
+            <div class="project__head">
+              <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="2.5"/><path d="M10.2 8.6 8.5 16h7l-1.7-7.4M7 19.5h10M8.5 16 7 19.5M15.5 16l1.5 3.5"/></svg>
+              <span class="project__lang" data-lang="Python">Python</span>
+            </div>
+            <h3 class="project__title"><a href="https://github.com/chyhhwen/readme-chess" target="_blank" rel="noopener noreferrer">README Chess</a></h3>
+            <p class="project__text">在 GitHub 個人頁和 AI 下西洋棋：每一步都是開一個 Issue，由 GitHub Actions 驗證走法，再讓 AI 回一步黑棋。</p>
+            <ul class="card__tags" aria-label="技術"><li>GitHub Actions</li><li>Issues</li></ul>
+          </article>
+          <article class="card project reveal" data-tilt>
+            <div class="project__head">
+              <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14.5v2"/></svg>
+              <span class="project__lang" data-lang="PHP">PHP</span>
+            </div>
+            <h3 class="project__title"><a href="https://github.com/chyhhwen/Adaptive-Passcode-System" target="_blank" rel="noopener noreferrer">Adaptive Passcode</a></h3>
+            <p class="project__text">不用框架、從零實作的網站安全練習：bcrypt 密碼雜湊、CSRF token、預備陳述式，以及依嘗試頻率升級的登入節流。</p>
+            <ul class="card__tags" aria-label="技術"><li>Web Security</li><li>MySQL</li></ul>
+          </article>
+          <article class="card project reveal" data-tilt>
+            <div class="project__head">
+              <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 8h6M7 11.5h4M8 20h8M12 16v4"/><path d="M14.5 9.5h3.5v3h-3.5z"/></svg>
+              <span class="project__lang" data-lang="C#">C#</span>
+            </div>
+            <h3 class="project__title"><a href="https://github.com/chyhhwen/eraser-robot" target="_blank" rel="noopener noreferrer">板擦機器人</a></h3>
+            <p class="project__text">手機拍下黑板，透過藍牙交給電腦用 C# 運算，再由 Arduino 控制磁吸機構，自動擦黑板。</p>
+            <ul class="card__tags" aria-label="技術"><li>Arduino</li><li>藍牙</li></ul>
+          </article>
+          <article class="card project project--wide reveal" data-tilt>
+            <div class="project__head">
+              <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v14H6.5A1.5 1.5 0 0 0 5 18.5v-14Z"/><path d="M5 18.5A1.5 1.5 0 0 0 6.5 20H19M9 7h6M9 10h4"/></svg>
+              <span class="project__lang" data-lang="Rust">Rust</span>
+            </div>
+            <h3 class="project__title"><a href="https://github.com/chyhhwen/Rust-From-Getting-Started-to-Giving-Up" target="_blank" rel="noopener noreferrer">Rust 從入門到放棄</a></h3>
+            <p class="project__text">每天一小時、為期 30 天的 Rust 入門課：以毛球貓的原始碼當教材，從 Cargo 一路學到並行、測試與 I/O，最後在真正的專案裡加上新功能。</p>
+            <ul class="card__tags" aria-label="技術"><li>教學</li><li>Cargo workspace</li></ul>
+            <p class="project__links"><a href="https://chyhhwen.github.io/Rust-From-Getting-Started-to-Giving-Up/" target="_blank" rel="noopener noreferrer">課程網站<span aria-hidden="true"> ↗</span></a></p>
+          </article>
+        </div>
+        <div class="archive reveal">
+          <h3 class="archive__title">更多作品</h3>
+          <dl class="archive__groups">
+          <div class="archive__group">
+            <dt>物聯網</dt>
+            <dd><a href="https://github.com/chyhhwen/MQTT" target="_blank" rel="noopener noreferrer">MQTT 物聯網環境</a></dd>
+            <dd><a href="https://github.com/chyhhwen/thematic-structure" target="_blank" rel="noopener noreferrer">專題資料鏈架構</a></dd>
+          </div>
+          <div class="archive__group">
+            <dt>影像辨識</dt>
+            <dd><a href="https://github.com/chyhhwen/yolov8-practice" target="_blank" rel="noopener noreferrer">YOLOv8 物件辨識</a></dd>
+            <dd><a href="https://github.com/chyhhwen/image-recognition-java" target="_blank" rel="noopener noreferrer">Java 人臉辨識</a></dd>
+            <dd><a href="https://github.com/chyhhwen/recognition-python" target="_blank" rel="noopener noreferrer">OpenCV 練習</a></dd>
+          </div>
+          <div class="archive__group">
+            <dt>演算法</dt>
+            <dd><a href="https://github.com/chyhhwen/tsp-java" target="_blank" rel="noopener noreferrer">基因演算法解 TSP</a></dd>
+            <dd><a href="https://github.com/chyhhwen/dna-protocol" target="_blank" rel="noopener noreferrer">DNA 傳輸協議</a></dd>
+          </div>
+          <div class="archive__group">
+            <dt>資安</dt>
+            <dd><a href="https://github.com/chyhhwen/XSS" target="_blank" rel="noopener noreferrer">XSS 實驗與防禦</a></dd>
+            <dd><a href="https://github.com/chyhhwen/CSRF_backtrack_system" target="_blank" rel="noopener noreferrer">CSRF 攻防模擬</a></dd>
+            <dd><a href="https://github.com/chyhhwen/whitelist" target="_blank" rel="noopener noreferrer">IP 白名單系統</a></dd>
+            <dd><a href="https://github.com/chyhhwen/lowercase-only" target="_blank" rel="noopener noreferrer">只收小寫字母的門</a></dd>
+            <dd><a href="https://github.com/chyhhwen/ctf" target="_blank" rel="noopener noreferrer">CTF 筆記</a></dd>
+          </div>
+          <div class="archive__group">
+            <dt>網站系統</dt>
+            <dd><a href="https://github.com/chyhhwen/bookstore-web" target="_blank" rel="noopener noreferrer">網路書局</a></dd>
+            <dd><a href="https://github.com/chyhhwen/airport-web" target="_blank" rel="noopener noreferrer">機票訂票系統</a></dd>
+            <dd><a href="https://github.com/chyhhwen/web-crawler" target="_blank" rel="noopener noreferrer">股票爬蟲</a></dd>
+            <dd><a href="https://github.com/chyhhwen/manage-web" target="_blank" rel="noopener noreferrer">專題管理系統</a></dd>
+          </div>
+          <div class="archive__group">
+            <dt>小作品</dt>
+            <dd><a href="https://github.com/chyhhwen/flip-clock" target="_blank" rel="noopener noreferrer">翻頁時鐘</a></dd>
+            <dd><a href="https://github.com/chyhhwen/Yarncat-DLC" target="_blank" rel="noopener noreferrer">毛球貓 DLC</a></dd>
+          </div>
+          </dl>
+          <a class="archive__all" href="https://github.com/chyhhwen?tab=repositories" target="_blank" rel="noopener noreferrer">在 GitHub 看全部作品<span aria-hidden="true"> ↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · CONTACT ─ particles become a sunset sea -->
+    <section class="contact" id="contact" data-scene="sea" aria-labelledby="contact-title">
+      <div class="wrap contact__inner">
+        <p class="eyebrow reveal">05 / Contact</p>
+        <h2 class="display contact__title reveal" id="contact-title">一起創造<br>下一個機會</h2>
+        <p class="lead reveal">歡迎透過 GitHub 交流專案與技術想法。</p>
+        <a class="btn btn--primary btn--lg reveal" href="https://github.com/chyhhwen" target="_blank" rel="noopener noreferrer" data-magnetic>
+          github.com/chyhhwen
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+      </div>
+      <div class="contact__sea" data-anchor="sea" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <footer class="footer" data-no-shock>
+    <div class="wrap footer__inner">
+      <p>© <span data-this-year>2026</span> 小赤</p>
+      <ul class="badges" aria-label="隱私">
+        <li>無追蹤</li>
+        <li>無 Cookie</li>
+        <li>零第三方請求</li>
+      </ul>
+      <p class="footer__tech">Three.js TSL · <span data-hud="renderer">CSS</span></p>
+      <a class="to-top" href="#top">回到頂部 ↑</a>
+    </div>
+  </footer>
+</body>
 </html>
