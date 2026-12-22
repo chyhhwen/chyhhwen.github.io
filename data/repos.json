@@ -1,0 +1,338 @@
+{
+  "owner": "chyhhwen",
+  "repos": [
+    {
+      "name": "molecule-3d",
+      "description": "畫分子，看立體",
+      "language": "HTML",
+      "homepage": "https://chyhhwen.github.io/molecule-3d/",
+      "created": "2026-12-22",
+      "pushed": "2026-12-22"
+    },
+    {
+      "name": "pipe-flow-3d",
+      "description": "畫管路，看流動",
+      "language": "HTML",
+      "homepage": "https://chyhhwen.github.io/pipe-flow-3d/",
+      "created": "2026-12-22",
+      "pushed": "2026-12-22"
+    },
+    {
+      "name": "chess",
+      "description": "P2P 西洋棋",
+      "language": "JavaScript",
+      "homepage": "https://chyhhwen.github.io/chess/",
+      "created": "2026-12-12",
+      "pushed": "2026-12-22"
+    },
+    {
+      "name": "PQC-and-AA-in-RustLaravel",
+      "description": "在 Laravel Rust 中導入後量子密碼與演算法敏捷性：以模擬交易系統為例",
+      "language": "Rust",
+      "created": "2026-12-21",
+      "pushed": "2026-12-21"
+    },
+    {
+      "name": "Chess-Self-Play-AI",
+      "description": "西洋棋自我對弈 AI",
+      "language": "JavaScript",
+      "created": "2026-12-14",
+      "pushed": "2026-12-21"
+    },
+    {
+      "name": "voxel-Bevy",
+      "description": "礙於網頁localStorage已經撞到上限，我只好用引擎重作:(",
+      "language": "Rust",
+      "created": "2026-12-16",
+      "pushed": "2026-12-20"
+    },
+    {
+      "name": "Rust-From-Passion-to-Obsession",
+      "description": "在RUST越陷越深",
+      "language": "Rust",
+      "homepage": "https://chyhhwen.github.io/Rust-From-Passion-to-Obsession/",
+      "created": "2026-12-19",
+      "pushed": "2026-12-19"
+    },
+    {
+      "name": "voxel",
+      "description": "用網頁打照屬於自己的世界",
+      "language": "HTML",
+      "homepage": "https://chyhhwen.github.io/voxel/",
+      "created": "2026-07-29",
+      "pushed": "2026-12-18"
+    },
+    {
+      "name": "gcal-sync",
+      "description": "google 日曆 → 傳統版 Outlook 2024 單向同步",
+      "language": "Rust",
+      "created": "2026-12-15",
+      "pushed": "2026-12-15"
+    },
+    {
+      "name": "playlist",
+      "language": "CSS",
+      "homepage": "https://chyhhwen.github.io/playlist/",
+      "created": "2025-01-01",
+      "pushed": "2026-12-15"
+    },
+    {
+      "name": "Rust-From-Giving-Up-to-Passion",
+      "description": "從放棄到熱情Rust",
+      "language": "Rust",
+      "homepage": "https://chyhhwen.github.io/Rust-From-Giving-Up-to-Passion/",
+      "created": "2026-12-14",
+      "pushed": "2026-12-14"
+    },
+    {
+      "name": "trade-system",
+      "description": "嘗試打造一個小貿易oAo",
+      "language": "Rust",
+      "created": "2024-09-17",
+      "pushed": "2026-12-14"
+    },
+    {
+      "name": "Yarncat-DLC",
+      "description": "貓貓們的各種樣貌",
+      "created": "2026-10-28",
+      "pushed": "2026-12-09"
+    },
+    {
+      "name": "readme-chess",
+      "description": "西洋棋，等著你的下一步",
+      "language": "Python",
+      "created": "2026-12-04",
+      "pushed": "2026-12-08"
+    },
+    {
+      "name": "yongye-tower",
+      "language": "JavaScript",
+      "homepage": "https://chyhhwen.github.io/yongye-tower/",
+      "created": "2026-12-06",
+      "pushed": "2026-12-06"
+    },
+    {
+      "name": "Rust-From-Getting-Started-to-Giving-Up",
+      "description": "從入門到放棄Rust",
+      "language": "Rust",
+      "homepage": "https://chyhhwen.github.io/Rust-From-Getting-Started-to-Giving-Up/",
+      "created": "2026-12-04",
+      "pushed": "2026-12-04"
+    },
+    {
+      "name": "ktv",
+      "description": "唱爽了",
+      "language": "HTML",
+      "homepage": "https://chyhhwen.github.io/ktv/",
+      "created": "2026-11-23",
+      "pushed": "2026-11-28"
+    },
+    {
+      "name": "Yarncat",
+      "description": "喵喵喵 喵!",
+      "language": "HTML",
+      "homepage": "https://chyhhwen.github.io/Yarncat/",
+      "created": "2026-10-06",
+      "pushed": "2026-11-09"
+    },
+    {
+      "name": "lowercase-only",
+      "description": "只收小寫字母的門",
+      "language": "HTML",
+      "created": "2026-10-22",
+      "pushed": "2026-10-22"
+    },
+    {
+      "name": "Route-reservation-system",
+      "description": "App Script 實作線路預約用系統",
+      "language": "HTML",
+      "created": "2026-07-08",
+      "pushed": "2026-10-22"
+    },
+    {
+      "name": "flip-clock",
+      "description": "翻頁時鐘",
+      "language": "HTML",
+      "created": "2026-10-01",
+      "pushed": "2026-10-01"
+    },
+    {
+      "name": "gmail-phish-lock",
+      "description": "在 Gmail 網頁版掃信件內文的連結，可疑的就拿掉連結功能",
+      "language": "JavaScript",
+      "created": "2026-09-30",
+      "pushed": "2026-10-01"
+    },
+    {
+      "name": "Adaptive-Passcode-System",
+      "description": "一個小框架雛形",
+      "language": "PHP",
+      "created": "2023-07-19",
+      "pushed": "2026-07-25"
+    },
+    {
+      "name": "Waiter-Service-System",
+      "description": "App Script 實作服務生服務系統",
+      "language": "HTML",
+      "created": "2026-07-13",
+      "pushed": "2026-07-13"
+    },
+    {
+      "name": "laifu",
+      "language": "Java",
+      "created": "2025-07-25",
+      "pushed": "2026-03-15"
+    },
+    {
+      "name": "C-started-to-giving-up",
+      "description": "C++入門即放棄",
+      "language": "Makefile",
+      "created": "2025-09-16",
+      "pushed": "2025-10-13"
+    },
+    {
+      "name": "PVQC",
+      "language": "JavaScript",
+      "created": "2024-11-11",
+      "pushed": "2024-11-11"
+    },
+    {
+      "name": "store-demo",
+      "language": "TypeScript",
+      "created": "2024-01-09",
+      "pushed": "2024-01-10"
+    },
+    {
+      "name": "thematic-structure",
+      "description": "專題的主要架構",
+      "language": "PHP",
+      "created": "2023-12-08",
+      "pushed": "2024-01-07"
+    },
+    {
+      "name": "eraser-robot",
+      "description": "板擦機器人",
+      "language": "C#",
+      "created": "2022-09-22",
+      "pushed": "2024-01-07"
+    },
+    {
+      "name": "dna-protocol",
+      "description": "透過基因演算改善資料傳輸",
+      "language": "PHP",
+      "created": "2023-11-12",
+      "pushed": "2023-11-13"
+    },
+    {
+      "name": "MQTT",
+      "description": "物聯網環境架設",
+      "language": "PHP",
+      "created": "2023-09-24",
+      "pushed": "2023-10-29"
+    },
+    {
+      "name": "XSS",
+      "description": "XSS實驗環境與防禦",
+      "language": "PHP",
+      "created": "2023-10-07",
+      "pushed": "2023-10-13"
+    },
+    {
+      "name": "airport-web",
+      "description": "機票訂單系統",
+      "language": "HTML",
+      "created": "2022-12-01",
+      "pushed": "2023-10-08"
+    },
+    {
+      "name": "CSRF_backtrack_system",
+      "description": "CSRF攻擊與防禦模擬",
+      "language": "PHP",
+      "created": "2023-09-15",
+      "pushed": "2023-10-07"
+    },
+    {
+      "name": "shopping-system",
+      "description": "文章範例",
+      "language": "PHP",
+      "created": "2023-09-01",
+      "pushed": "2023-10-07"
+    },
+    {
+      "name": "whitelist",
+      "description": "網站的白名單系統",
+      "language": "JavaScript",
+      "created": "2023-07-16",
+      "pushed": "2023-10-07"
+    },
+    {
+      "name": "pic-base64",
+      "description": "將照片轉B64",
+      "language": "PHP",
+      "created": "2023-07-02",
+      "pushed": "2023-10-07"
+    },
+    {
+      "name": "api-php",
+      "description": "透過PHP實驗API",
+      "language": "PHP",
+      "created": "2023-06-30",
+      "pushed": "2023-10-07"
+    },
+    {
+      "name": "manage-web",
+      "description": "透過NODEJS實作管理系統",
+      "language": "JavaScript",
+      "created": "2023-06-08",
+      "pushed": "2023-10-07"
+    },
+    {
+      "name": "bookstore-web",
+      "description": "網路書局系統",
+      "language": "PHP",
+      "created": "2023-05-22",
+      "pushed": "2023-10-07"
+    },
+    {
+      "name": "web-crawler",
+      "description": "股票爬蟲",
+      "language": "Python",
+      "created": "2023-03-13",
+      "pushed": "2023-10-07"
+    },
+    {
+      "name": "tsp-java",
+      "description": "透過基因演算改善TSP問題",
+      "language": "Java",
+      "created": "2022-12-26",
+      "pushed": "2023-10-07"
+    },
+    {
+      "name": "image-recognition-java",
+      "description": "使用JAVA於影像辨識",
+      "language": "C++",
+      "created": "2022-09-28",
+      "pushed": "2023-10-07"
+    },
+    {
+      "name": "recognition-python",
+      "description": "python的opencv練習",
+      "language": "Python",
+      "created": "2022-09-25",
+      "pushed": "2023-10-07"
+    },
+    {
+      "name": "yolov8-practice",
+      "description": "yolov8練習",
+      "language": "Python",
+      "created": "2023-07-03",
+      "pushed": "2023-07-03"
+    },
+    {
+      "name": "ctf",
+      "language": "Python",
+      "created": "2023-01-10",
+      "pushed": "2023-06-22"
+    }
+  ]
+}
